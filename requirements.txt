@@ -1,0 +1,13 @@
+# Reference numerical stack. Install the matching PyTorch wheel for your platform.
+torch==2.12.1
+torchvision==0.27.1
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+Pillow==12.2.0
+fvcore==0.1.5.post20221221
+thop==0.1.1.post2209072238
+pytest==9.0.2
+# Figure export tools verified separately on Windows
+reportlab==4.4.9
+pypdfium2==5.13.0

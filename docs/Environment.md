@@ -1,0 +1,12 @@
+# Environment and comparability
+
+| Context | Recorded or verified stack |
+| --- | --- |
+| Reference environment locked for corrected evaluation | Windows 11 build 26200, 64-bit Python 3.12.13, PyTorch 2.12.1+cu132, torchvision 0.27.1+cu132, CUDA build 13.2, cuDNN 92000, RTX PRO 5000 Blackwell, NVIDIA driver 596.59 |
+| Scientific Python in the reference lock | NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2, Pillow 12.2.0, pandas 3.0.1, PyYAML 6.0.3, tqdm 4.70.0. The archived environment also included ImageHash, pytest, fvcore and thop. A package's presence in the lock does not by itself identify the operation counter used in Table 6. |
+| Subsequent paper efficiency audit | Python 3.12.14, PyTorch 2.12.1+cu132, strict FP32, RTX PRO 5000 Blackwell. The stored figures use the recorded timing run. |
+| Public-package checks | Windows with Python 3.12.14. CPU synthetic forward and numerical checks used torch 2.12.1+cu132 and torchvision 0.27.1+cu132. The separate figure runtime used NumPy 2.3.5, ReportLab 4.4.9, pypdfium2 5.13.0 and Pillow 13.0.0. |
+
+The final checkpoint check used Python 3.12.14, Windows 11 build 26300, NVIDIA driver 596.86, PyTorch 2.12.1+cu132 and torchvision 0.27.1+cu132 on the RTX PRO 5000 Blackwell. Validation forwards used float32 tensors without autocast. cuDNN TF32 was enabled, matmul TF32 was disabled, and cuDNN benchmarking was disabled. The efficiency table uses its separately recorded strict-FP32 settings.
+
+The dependency files describe a usable installation target from the repository root. The numerical and plotting stacks were exercised using installed environments. A clean network installation, Linux, alternative accelerators and full training remain unverified. `requirements.txt` pins shared package release numbers. For the historical CUDA build, first install the cu132 PyTorch and torchvision wheels as described in the README. Preserve the driver/build details when comparing timings. Default figure fonts use an installed Arial family, with Liberation Sans as a portable alternative. Font choice can change glyph widths and raster output.

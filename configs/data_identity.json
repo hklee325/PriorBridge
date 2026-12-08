@@ -1,0 +1,17 @@
+{
+  "balanced_archive_sha256": "2e602acc8893da08cae2d378bc3ea5eede0ef70c52d05f4b41de4719f9bdcf67",
+  "ordinary_inventory_fingerprint": "2c2366ec3fbed59267a6e3db14b5cc2178d423e25f89691ab7cb4a03b3bcb829",
+  "training_multiplicity_fingerprint": "51360b3bfab39138b73a37b45543e8f8f99fd8f8b31450379b4cb1093211278c",
+  "ordinary_counts": {
+    "test": 632,
+    "train": 6481,
+    "val": 616
+  },
+  "effective_train": 9209,
+  "prepared_split_fingerprints": {
+    "train": "b046754a872406c8e30b9a28d06f2f7b2b82b5361f4890b85b56e7b14c1a5102",
+    "val": "cc3a0f3ce2ac93b037359ef99a141ab639bfc00b29c1a81727c72831261495b4",
+    "test": "163f8d17962073493fa7ce1911552cc9f029f10804bfc796d664b51a02a50428"
+  },
+  "prior_fingerprint": "5e7cb912795f373781375f3ac2e793997223a0ebd1567bac00eefe12f2c42b52"
+}

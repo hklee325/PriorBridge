@@ -1,0 +1,8 @@
+partition,stratum,n_samples,static_correct_mean,pb_correct_mean,contribution_to_overall_subset_acc_pp_mean,net_delta_count_mean
+total_cardinality_fine,zero_label (total_card=0),4,1.6,1.0,-0.0949,-0.6
+total_cardinality_fine,"single_label_background (total_card=1, BG=1)",150,124.6,126.6,0.3165,2.0
+total_cardinality_fine,"single_label_defect (total_card=1, BG=0)",311,202.8,206.6,0.6013,3.8
+total_cardinality_fine,multi_label_card2 (total_card=2),76,22.2,20.4,-0.2848,-1.8
+total_cardinality_fine,multi_label_card3 (total_card=3),81,64.6,64.8,0.0316,0.2
+total_cardinality_fine,multi_label_card4plus (total_card>=4),10,1.6,1.2,-0.0633,-0.4
+total_cardinality_fine,TOTAL_ALL_TEST,632,417.4,420.6,0.5063,3.2

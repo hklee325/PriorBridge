@@ -1,0 +1,7 @@
+class,flips_mean,flips_sd,pb_correct_flips_mean,static_correct_flips_mean,net_pb_minus_static_label_flips
+Crack,54.8,7.36,29.4,25.4,4.0
+Spallation,46.4,6.95,22.6,23.8,-1.2
+Efflorescence,44.8,10.69,23.0,21.8,1.2
+ExposedBars,24.8,2.59,11.4,13.4,-2.0
+Corrosion,54.8,8.04,26.6,28.2,-1.6
+Background,36.4,3.05,18.2,18.2,0.0

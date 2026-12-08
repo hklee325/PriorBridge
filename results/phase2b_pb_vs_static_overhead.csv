@@ -1,0 +1,4 @@
+batch_size,delta_params,delta_params_pct,delta_pytorch_flops_b1,delta_pytorch_flops_pct,static_p50_ms,pb_p50_ms,delta_p50_ms,delta_p50_pct,static_throughput_p50,pb_throughput_p50,static_peak_vram_mib,pb_peak_vram_mib
+1,163969,0.5465,992256,0.010958,4.7933,4.8688,0.0755,1.58,208.62,205.39,362.3,365.05
+16,163969,0.5465,992256,0.010958,9.6964,9.7924,0.096,0.99,1650.11,1633.93,435.56,437.31
+64,163969,0.5465,992256,0.010958,36.4408,36.523,0.0822,0.23,1756.27,1752.32,938.87,941.62

@@ -1,0 +1,7 @@
+seed,both_correct,only_static_correct,only_priorbridge_correct,both_wrong,net_pb_minus_static_samples,net_pb_minus_static_pct
+43,378,41,53,160,12,1.8987
+44,362,58,67,145,9,1.4241
+45,360,58,46,168,-12,-1.8987
+46,348,58,70,156,12,1.8987
+47,375,49,44,164,-5,-0.7911
+mean_sd,364.60 ± 12.16,52.80 ± 7.66,56.00 ± 11.94,158.60 ± 8.82,3.20 ± 11.03,0.51 ± 1.75

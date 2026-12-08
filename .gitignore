@@ -1,0 +1,29 @@
+# Locally prepared inputs and run outputs
+/data/
+/outputs/
+/work/
+/private/
+/runs/
+/checkpoints/
+/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz
+# Local environments, credentials and generated files
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

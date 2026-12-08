@@ -1,0 +1,27 @@
+{
+  "P0": "#F16D4E",
+  "P1": "#6E8FC7",
+  "P2": [
+    "#FDB863",
+    "#89CBD4",
+    "#6A6FBE",
+    "#B7E3EA"
+  ],
+  "P3": "#E6F3F7",
+  "P4": "#FDEBCF",
+  "figure_neutrals": {
+    "fig3_white": "#FFFFFF",
+    "fig3_grid": "#E5E5E5",
+    "fig3_border_soft": "#CCCCCC",
+    "fig3_gray_mid": "#888888",
+    "fig3_muted": "#555555",
+    "fig3_dark": "#222222",
+    "fig4_white": "#FFFFFF",
+    "fig4_band": "#F6F6F6",
+    "fig4_grid": "#E5E5E5",
+    "fig4_gray_light": "#CCCCCC",
+    "fig4_gray_mid": "#777777",
+    "fig4_muted": "#555555",
+    "fig4_dark": "#222222"
+  }
+}
