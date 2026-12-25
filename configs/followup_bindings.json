@@ -1,0 +1,82 @@
+[
+  {
+    "registry_id": "v1_lsr_bce",
+    "seed": 43,
+    "selected_epoch": 120,
+    "selected_checkpoint_sha256": "cc33e5f6b0ea91a066905defb47fc00f26997dc8a4b31a89627e04ba6f06cdda",
+    "validation_predictions_sha256": "98bf31002785130b3cd91698e58a27b70a871c55cc569fe359d51a3c278e46f8",
+    "fixed_validation_metrics_sha256": "020b885969b7e4b477f0db88cbdfd79bd3f90bde918bfaa6a701e7ece34e51e9"
+  },
+  {
+    "registry_id": "v1_lsr_bce",
+    "seed": 44,
+    "selected_epoch": 130,
+    "selected_checkpoint_sha256": "42c45596b6c5090b231f7948b0307b34642277bc45715051bdcdac729bec88e7",
+    "validation_predictions_sha256": "98c254300ff57fbdc4810cd17fbaca639cf8dddd5d207b223294a97c6bfdb9ad",
+    "fixed_validation_metrics_sha256": "581cde14f352388faf34e5eed80e2467dd8bc2ad9fddf419691cbf5cbf23e9c2"
+  },
+  {
+    "registry_id": "v1_lsr_bce",
+    "seed": 45,
+    "selected_epoch": 125,
+    "selected_checkpoint_sha256": "fd8420e638cfe65d38c3b46d3fa861cebcf90f6082312eda7276198fe4753d43",
+    "validation_predictions_sha256": "a385ba244eee4173835c4ab68457124e9cc757be8316ffc55f42a766e5c11db7",
+    "fixed_validation_metrics_sha256": "09ca0ab34479739bd78c94abbc409048ede4385b469d71f26b9138570ac5a1c9"
+  },
+  {
+    "registry_id": "v1_lsr_bce",
+    "seed": 46,
+    "selected_epoch": 55,
+    "selected_checkpoint_sha256": "f6e259fc9b987434f818a68fa9c0eefa29bf266163f95cc05a3e39e69c2159e8",
+    "validation_predictions_sha256": "83111c82e41d26bc767ceaad27d886793d73b9f9b216a541276eba1e8c5be4b2",
+    "fixed_validation_metrics_sha256": "66e1358b61a3162ffecc9e3bdd4f4bcde3fa016a909a60ba5c1f48056d5956d3"
+  },
+  {
+    "registry_id": "v1_lsr_bce",
+    "seed": 47,
+    "selected_epoch": 131,
+    "selected_checkpoint_sha256": "c04b99d191963c4124785a348e4380c8275fae358c39a197f4ba2537c4862e65",
+    "validation_predictions_sha256": "24faf5c52af9f961afa763f1cdff3b20f420b42229fe8e59bf810bd471c240ee",
+    "fixed_validation_metrics_sha256": "9662afbf347ed82a566e0302f940f96f2f34375ae37a39be6afd60a7a5637718"
+  },
+  {
+    "registry_id": "resnet50_asl_mean",
+    "seed": 43,
+    "selected_epoch": 149,
+    "selected_checkpoint_sha256": "39ed36b156aa5cde5fdcede097478a561c6f62be2b07f007a6fc3daf169c2607",
+    "validation_predictions_sha256": "f33e3a91a42098a34f8dd059dc892f1474a4886b19746ab71e93b2fdcb1001d5",
+    "fixed_validation_metrics_sha256": "82cad88a8f49aaf227809cfface52ba33cb8332f529fceee243258f9cc482f93"
+  },
+  {
+    "registry_id": "resnet50_asl_mean",
+    "seed": 44,
+    "selected_epoch": 148,
+    "selected_checkpoint_sha256": "e10f90c0f20dfd18310a733212dbd1f45648860afbc156f707f2cf60b8a003a8",
+    "validation_predictions_sha256": "c9453b8bfada3d75ab35f1476dced9708ad632e047efb073f54c85cf0823d0b6",
+    "fixed_validation_metrics_sha256": "445ba71c9fb03f502d43e45749892fba3c102ba3b2959fd681ba3c64f179e1da"
+  },
+  {
+    "registry_id": "resnet50_asl_mean",
+    "seed": 45,
+    "selected_epoch": 125,
+    "selected_checkpoint_sha256": "5cc8bee43220bbd6ae5af26926212ef3dc7071e781def9620377ba62e3f171f5",
+    "validation_predictions_sha256": "8bb27ea527031d4b83ede83aceb79c1ccf3178a9a798c1b5e9e410e5917409b6",
+    "fixed_validation_metrics_sha256": "00a3be674737c7c61eca3d763e3c6dbd5610f09b6e8bed194f2fbdb6b58d0370"
+  },
+  {
+    "registry_id": "resnet50_asl_mean",
+    "seed": 46,
+    "selected_epoch": 117,
+    "selected_checkpoint_sha256": "02a222c8181c6fdd71056222f66b3ef0b2f652409a3f52eee7fb02f3d7cd2acb",
+    "validation_predictions_sha256": "4b5e812895691e6d5bb3bf0936d43c5f5bdbd0b12fd1016e7e7e801f519ea0bf",
+    "fixed_validation_metrics_sha256": "0f94810b42248fdd2c8ed5a2860f6b38fcb269c4e4e95b6c6ee2387d28950523"
+  },
+  {
+    "registry_id": "resnet50_asl_mean",
+    "seed": 47,
+    "selected_epoch": 141,
+    "selected_checkpoint_sha256": "e21dd09cd765100761818cfe08be7479f9189e116e87d2887341cdb73bc60283",
+    "validation_predictions_sha256": "22cda6841299dffe54f3fab1b23d94c4f821604186240af1ce0b0a27ffde529a",
+    "fixed_validation_metrics_sha256": "453c75dc7d7676e619692f96c74eb5abcfd55277f9812ec7319d08a920277906"
+  }
+]

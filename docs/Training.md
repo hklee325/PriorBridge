@@ -16,37 +16,56 @@ The prior is computed once from the 6,481 unique training rows before replicatio
 
 ## Paper configuration
 
-`configs/protocol_a.json` contains the settings common to the 45 selected model/seed combinations. `results/run_bindings.csv` records their historical identities. Seeds 43–47 apply to each of these nine IDs.
+The 55 runs comprise 11 model conditions and five seeds (43–47). The first nine conditions use `configs/protocol_a.json`. Their 45 historical identities appear in `results/run_bindings.csv`. LSR and ASL-Mean have a separate configuration each and share the original data and training settings. `configs/followup_bindings.json` records the ten additional checkpoint digests, zero-based selected epochs and validation artifact digests.
 
 | Comparison | Registry ID |
 | --- | --- |
 | ResNet-50+BCE | `resnet50_bce` |
-| ResNet-50+ASL | `resnet50_asl` |
+| ResNet-50+ASL (batch reduction) | `resnet50_asl` |
 | MSF+BCE | `msf_bce` |
-| ML-GCN-style+BCE (controlled implementation with one-hot label inputs) | `mlgcn_resnet50_bce` |
+| ML-GCN-style+BCE (one-hot label inputs, controlled adaptation) | `mlgcn_resnet50_bce` |
 | ML-Decoder+BCE (standard-head adaptation) | `ml_decoder_resnet50_bce` |
 | Identity | `unified_graph_identity_bce` |
 | Static-only | `unified_graph_prior_only_bce` |
 | Dynamic-only | `unified_graph_dynamic_only_bce` |
 | PriorBridge | `priorbridge_v2_static_anchor_bce` |
+| Learnable static residual (LSR) | `v1_lsr_bce` |
+| ResNet-50+ASL (element mean) | `resnet50_asl_mean` |
 
-The protocol uses randomly initialized ResNet-50 features, RGB with a shorter-side resize to 224, a 224 × 224 crop and tensor conversion. Training uses random crops and horizontal flips with probability 0.5. Evaluation uses a center crop. ImageNet normalization is disabled. All nine identities use these transforms, including both protocol-adapted baselines.
+All conditions use randomly initialized ResNet-50 features. RGB inputs undergo a shorter-side resize to 224, a 224 × 224 crop and tensor conversion. Training uses random crops and horizontal flips with probability 0.5. Evaluation uses a center crop. ImageNet normalization is disabled.
+
+### Follow-up comparisons
+
+- `configs/v1_lsr_bce_protocol.json` selects the Static-only encoder and head with a shared residual matrix. A separate CPU generator initialized with the run seed draws 36 scores from a zero-mean normal distribution with standard deviation 0.02. The diagonal is cleared and masked. The raw scalar gate starts at zero. The correction is the product of the tanh gate and the off-diagonal tanh scores, added before ReLU and row normalization. The loss is mean BCE plus 0.0001 times the squared tanh gate. All images share one relation matrix at a given training step.
+- `configs/resnet50_asl_mean_protocol.json` retains the original ASL classifier and per-label expression with negative and positive focusing exponents 4 and 1, clipping 0.05, epsilon 1e-8 and detached focal weights. The original ASL comparison divides the loss sum by the actual batch size. ASL-Mean divides it by the number of batch elements across all six labels. On the same logits and labels its loss and logit gradients are one sixth of the original ASL values. This ratio does not apply to BCE.
 
 ## Training
 
+Each command starts one full CUDA run and requires a new output directory. The runner chooses the protocol from the model ID. An explicit `--config` must match the model, and follow-up protocols must retain the packaged settings.
+
 ```sh
 python -m priorbridge.runner train --model priorbridge_v2_static_anchor_bce --seed 43 --data-root data/classification_dataset --prepared private/prepared --output runs/priorbridge-s43
+python -m priorbridge.runner train --model v1_lsr_bce --seed 43 --data-root data/classification_dataset --prepared private/prepared --output runs/lsr-s43
+python -m priorbridge.runner train --model resnet50_asl_mean --seed 43 --data-root data/classification_dataset --prepared private/prepared --output runs/asl-mean-s43
 ```
 
-The command starts one full 150-epoch CUDA experiment and requires a new output directory. To run any other bound condition, choose its registry ID and seed. Batch size is 16, with four workers. The from-scratch SGD optimizer uses momentum 0.9, zero weight decay, and no Nesterov acceleration. The batch-wise cosine schedule has learning rates from 0.01 to 0.00001 and cycle lengths 10/20/40/80. Its fractional phase uses the floor number of batches as denominator and preserves the historical restart timing. The selected checkpoint is the earliest epoch attaining the highest validation subset accuracy at fixed threshold 0.5. Training proceeds through all epochs. The output stores a local `best.pt`, zero-based epoch history and validation-fitted `thresholds.json`. An interrupted new run can be restarted into a fresh directory. Existing directories are preserved.
+Use a distinct output directory for each model and seed. SGD runs for 150 epochs, with batch size 16, four workers, momentum 0.9, zero weight decay and no Nesterov acceleration. Each epoch has 576 batches, including a final batch of nine. The batch-wise cosine schedule ranges from 0.01 to 0.00001 over cycles of 10/20/40/80 epochs. The fractional phase uses one-based batch numbers divided by 575, the floor count of full batches. The first learning rate at a cycle boundary is computed before the restart.
+
+The runner seeds Python, NumPy and PyTorch. A dedicated training loader generator uses the run seed. The sampler shuffles the balanced multiset with a NumPy seed sequence based on the run seed, zero-based epoch and multiset size. Deterministic algorithms run in warning mode. Equal seed numbers do not establish identical augmentation streams or deterministic GPU execution across implementations.
+
+Selection retains the earliest epoch achieving the highest validation subset accuracy at threshold 0.5. Training continues through all epochs. `best.pt` stores the selected weights and identity. `history.jsonl` records zero-based epochs, training loss, final batch learning rate, current best epoch and seven validation scores. LSR also records gate, gradient and relation diagnostics. An interrupted public run can be restarted in a fresh directory. This compact runner omits the original workstation controls and resume state.
 
 ## Evaluation
 
 ```sh
 python -m priorbridge.runner evaluate --checkpoint runs/priorbridge-s43/best.pt --split validation --data-root data/classification_dataset --prepared private/prepared --device cuda --save-predictions --output private/val-s43
-python -m priorbridge.runner evaluate --checkpoint runs/priorbridge-s43/best.pt --thresholds runs/priorbridge-s43/thresholds.json --split test --data-root data/classification_dataset --prepared private/prepared --device cuda --save-predictions --output private/test-s43
+python -m priorbridge.runner evaluate --checkpoint runs/priorbridge-s43/best.pt --split test --data-root data/classification_dataset --prepared private/prepared --device cuda --save-predictions --output private/test-s43
+python -m priorbridge.runner evaluate --checkpoint runs/lsr-s43/best.pt --split validation --data-root data/classification_dataset --prepared private/prepared --device cuda --save-predictions --output private/lsr-val-s43
+python -m priorbridge.runner evaluate --checkpoint runs/asl-mean-s43/best.pt --split validation --data-root data/classification_dataset --prepared private/prepared --device cuda --save-predictions --output private/asl-mean-val-s43
 ```
 
-The primary metrics use 0.5 for every label. The secondary threshold is a single shared threshold fitted to validation OF1 on the grid 0.05–0.95 in steps of 0.01. Ties favor proximity to 0.5, then the lower threshold. Both the checkpoint and thresholds must be selected before test evaluation. Optional compressed prediction files contain sample-level data and are local working artifacts.
+For the follow-up test exports, change `--split validation` to `--split test` and choose new private output directories. The primary scores in `metrics.json` use 0.5 for every label. `--save-predictions` creates a private `predictions.npz` containing per-sample data and records its SHA-256 in the metrics file. Keep these files local.
 
-For an authorized historical checkpoint, `evaluate --help` describes `--paper-model`, `--paper-seed` and `--reference`. The evaluator matches the file to the bound checkpoint digest, checks the embedded identity, and restricts deserialization. Validation comparisons require matching ordered sample IDs and targets before checking raw logits at absolute tolerance 1e-5. Use `--require-paper-gpu` for a reference-workstation audit. Historical checkpoints and reference prediction files are private and are not distributed here.
+For the original nine models only, training also saves `thresholds.json` for an optional secondary analysis. Add `--thresholds runs/priorbridge-s43/thresholds.json` when evaluating that PriorBridge checkpoint to report both scores. The shared threshold maximizes validation OF1 on a grid from 0.05 to 0.95 in steps of 0.01. Ties favor proximity to 0.5, then the lower threshold. The primary scores and checkpoint selection remain fixed at 0.5. LSR and ASL-Mean use only the fixed threshold.
+
+For authorized access to an original research checkpoint, supply both `--paper-model` and `--paper-seed`. The evaluator checks the bound SHA-256 and embedded identity and uses restricted deserialization. For validation only, `--reference` accepts a private prediction file. The evaluator verifies its digest for bound checkpoints, checks sample IDs and targets in order, then compares raw logits at absolute tolerance 1e-5. Use `--require-paper-gpu` to require the RTX PRO 5000 Blackwell workstation. The package includes no research checkpoints or per-sample prediction files. Compatibility code and synthetic checks alone do not establish historical training reproduction.

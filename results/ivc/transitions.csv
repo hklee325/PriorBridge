@@ -1,0 +1,16 @@
+seed,stratum,patches,shared_hits,pb_only,lsr_only,neither
+43,zero_labels,4,1,0,0,3
+44,zero_labels,4,0,1,0,3
+45,zero_labels,4,0,0,0,4
+46,zero_labels,4,0,2,1,1
+47,zero_labels,4,0,1,1,2
+43,one_label,461,303,36,36,86
+44,one_label,461,307,32,24,98
+45,one_label,461,295,25,42,99
+46,one_label,461,291,39,36,95
+47,one_label,461,301,37,28,95
+43,multiple_labels,167,78,13,14,62
+44,multiple_labels,167,73,16,15,63
+45,multiple_labels,167,73,13,10,71
+46,multiple_labels,167,66,20,13,68
+47,multiple_labels,167,65,15,24,63

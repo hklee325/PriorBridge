@@ -1,4 +1,4 @@
-"""Test-set label performance and paired Static-only/PriorBridge error analysis."""
+"""Test-set label performance and paired Static-only or LSR comparisons with PriorBridge."""
 import argparse
 import json
 from pathlib import Path
@@ -7,11 +7,12 @@ import numpy as np
 
 from priorbridge.data import CLASS_ORDER, PatchDataset
 from priorbridge.metrics import compute_multilabel_metrics
-from priorbridge.models import MODEL_IDS
+from priorbridge.protocol import ALL_MODEL_IDS
 from priorbridge.runner import verified_predictions
 
 
 STATIC = "unified_graph_prior_only_bce"
+LSR = "v1_lsr_bce"
 PB = "priorbridge_v2_static_anchor_bce"
 
 
@@ -23,7 +24,7 @@ def strata(targets):
             "card_4plus": card >= 4}
 
 
-def paired_counts(targets, static_probs, pb_probs):
+def paired_counts(targets, static_probs, pb_probs, comparator="static"):
     s = static_probs >= 0.5
     p = pb_probs >= 0.5
     static_ok = (s == targets).all(axis=1)
@@ -33,8 +34,11 @@ def paired_counts(targets, static_probs, pb_probs):
         st = int(static_ok[mask].sum())
         pb = int(pb_ok[mask].sum())
         n = int(mask.sum())
-        return {"support": n, "static_correct": st, "pb_correct": pb,
-                "static_accuracy_pct": 100*st/n if n else None, "pb_accuracy_pct": 100*pb/n if n else None,
+        return {"support": n, f"{comparator}_correct": st, "pb_correct": pb,
+                f"only_{comparator}": int((static_ok[mask] & ~pb_ok[mask]).sum()),
+                "only_pb": int((pb_ok[mask] & ~static_ok[mask]).sum()),
+                "accuracy_difference_pp": 100*(pb-st)/n if n else None,
+                f"{comparator}_accuracy_pct": 100*st/n if n else None, "pb_accuracy_pct": 100*pb/n if n else None,
                 "net_samples": pb-st, "contribution_pp": (pb-st)*100/len(targets)}
     closure = {name: row(mask) for name, mask in masks.items()}
     count = targets.sum(axis=1)
@@ -47,7 +51,7 @@ def paired_counts(targets, static_probs, pb_probs):
                            "only_spallation_exposed_bars_corrosion": row((count==3) & (targets[:,1]==1)
                                                                         & (targets[:,3]==1) & (targets[:,4]==1))}
     transitions = {"both_correct": int((static_ok & pb_ok).sum()),
-                   "only_static": int((static_ok & ~pb_ok).sum()),
+                   f"only_{comparator}": int((static_ok & ~pb_ok).sum()),
                    "only_pb": int((~static_ok & pb_ok).sum()),
                    "both_wrong": int((~static_ok & ~pb_ok).sum())}
     changed = s != p
@@ -55,7 +59,7 @@ def paired_counts(targets, static_probs, pb_probs):
     for i, name in enumerate(CLASS_ORDER):
         pos = int((changed[:,i] & (p[:,i] == targets[:,i])).sum())
         neg = int((changed[:,i] & (s[:,i] == targets[:,i])).sum())
-        label_flips[name] = {"pb_correct": pos, "static_correct": neg, "net": pos-neg}
+        label_flips[name] = {"pb_correct": pos, f"{comparator}_correct": neg, "net": pos-neg}
     return {"transitions": transitions, "cardinality": closure, "coarse_cardinality": coarse,
             "cardinality_three_or_more": card3, "overall": total,
             "defect_combinations": defect_combinations, "changed_label_decisions": label_flips}
@@ -99,7 +103,7 @@ def main():
     by_model = {}
     for name, seed_text, path in args.run:
         seed = int(seed_text)
-        if name not in MODEL_IDS or (name, seed) in test_predictions:
+        if name not in ALL_MODEL_IDS or (name, seed) in test_predictions:
             p.error("Expected a registered model ID and a unique model/seed pair.")
         meta = json.loads(Path(path).with_name("metrics.json").read_text(encoding="utf-8"))
         if (meta["model_id"], int(meta["seed"]), meta["split"]) != (name, seed, "test"):
@@ -109,10 +113,15 @@ def main():
         test_predictions[name,seed] = pred
         m = compute_multilabel_metrics(y, probabilities=pred, thresholds=0.5, class_names=CLASS_ORDER)
         entry = {k: m[k] for k in ("subset_accuracy","classification_map","f1_micro","f1_macro",
-                                   "hamming_loss","nll","brier")}
+                                   "hamming_loss","nll","brier","positive_label_ece","confidence_ece")}
         entry["per_label"] = {c: {k: m["per_class"][c][k] for k in ("precision","recall","f1","ap","brier")}
                               for c in CLASS_ORDER}
         decisions = pred >= 0.5
+        for i, c in enumerate(CLASS_ORDER):
+            entry["per_label"][c].update({
+                "false_positives": int(np.sum(decisions[:, i] & (y[:, i] == 0))),
+                "false_negatives": int(np.sum(~decisions[:, i] & (y[:, i] == 1))),
+            })
         entry["error_profile"] = {"mean_true_cardinality": float(y.sum(1).mean()),
                                   "mean_predicted_cardinality": float(decisions.sum(1).mean()),
                                   "false_positives": int(np.sum(decisions & (y==0))),
@@ -120,18 +129,26 @@ def main():
                                   "background_and_defect_fraction": float(np.mean(decisions[:,-1] & decisions[:,:-1].any(1))),
                                   "empty_set_fraction": float(np.mean(~decisions.any(1)))}
         by_model.setdefault(name,{})[seed] = entry
-    pairs = {}
-    if STATIC in by_model and PB in by_model:
-        if set(by_model[STATIC]) != set(by_model[PB]):
-            p.error("Static-only and PriorBridge must have identical seeds for paired evaluation.")
-        for seed in sorted(by_model[PB]):
-            pairs[seed] = paired_counts(y, test_predictions[STATIC,seed], test_predictions[PB,seed])
+    def paired_against(model, label):
+        if model not in by_model or PB not in by_model:
+            return {}
+        if set(by_model[model]) != set(by_model[PB]):
+            p.error(f"{model} and PriorBridge must have identical seeds for paired evaluation.")
+        return {s: paired_counts(y, test_predictions[model, s], test_predictions[PB, s], label)
+                for s in sorted(by_model[PB])}
+
+    pairs = paired_against(STATIC, "static")
+    lsr_pairs = paired_against(LSR, "lsr")
     output = {"threshold": 0.5, "partition": "test", "n_patches": len(ids), "by_model_seed": by_model,
-              "model_summaries": {k:summarize(list(v.values())) for k,v in by_model.items()},
+              "model_summaries": {k: summarize(list(v.values())) for k, v in by_model.items()},
               "paired_counts_by_seed": pairs,
-              "paired_summary": summarize(list(pairs.values())) if pairs else None}
+              "paired_summary": summarize(list(pairs.values())) if pairs else None,
+              "pb_minus_lsr": {"by_seed": lsr_pairs,
+                               "summary": summarize(list(lsr_pairs.values())) if lsr_pairs else None}}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(output, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    out = json.dumps(output, indent=2, allow_nan=False)
+    with args.out.open("x", encoding="utf-8") as stream:
+        stream.write(out + "\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,91 @@
+model,seed,label,tp,fp,fn,tn
+ResNet50+ASL (sum),43,Crack,139,163,11,319
+ResNet50+ASL (sum),43,Spallation,135,110,15,372
+ResNet50+ASL (sum),43,Efflorescence,115,54,34,429
+ResNet50+ASL (sum),43,Exposed Bars,136,36,14,446
+ResNet50+ASL (sum),43,Corrosion,134,81,16,401
+ResNet50+ASL (sum),43,Background,139,116,11,366
+ResNet50+ASL (sum),44,Crack,133,137,17,345
+ResNet50+ASL (sum),44,Spallation,122,122,28,360
+ResNet50+ASL (sum),44,Efflorescence,119,87,30,396
+ResNet50+ASL (sum),44,Exposed Bars,108,51,42,431
+ResNet50+ASL (sum),44,Corrosion,134,104,16,378
+ResNet50+ASL (sum),44,Background,137,137,13,345
+ResNet50+ASL (sum),45,Crack,142,231,8,251
+ResNet50+ASL (sum),45,Spallation,141,160,9,322
+ResNet50+ASL (sum),45,Efflorescence,125,113,24,370
+ResNet50+ASL (sum),45,Exposed Bars,142,79,8,403
+ResNet50+ASL (sum),45,Corrosion,134,134,16,348
+ResNet50+ASL (sum),45,Background,136,106,14,376
+ResNet50+ASL (sum),46,Crack,136,160,14,322
+ResNet50+ASL (sum),46,Spallation,125,122,25,360
+ResNet50+ASL (sum),46,Efflorescence,113,63,36,420
+ResNet50+ASL (sum),46,Exposed Bars,127,37,23,445
+ResNet50+ASL (sum),46,Corrosion,139,93,11,389
+ResNet50+ASL (sum),46,Background,136,108,14,374
+ResNet50+ASL (sum),47,Crack,139,142,11,340
+ResNet50+ASL (sum),47,Spallation,122,96,28,386
+ResNet50+ASL (sum),47,Efflorescence,114,68,35,415
+ResNet50+ASL (sum),47,Exposed Bars,118,36,32,446
+ResNet50+ASL (sum),47,Corrosion,128,67,22,415
+ResNet50+ASL (sum),47,Background,139,70,11,412
+ResNet50+BCE,43,Crack,127,50,23,432
+ResNet50+BCE,43,Spallation,129,40,21,442
+ResNet50+BCE,43,Efflorescence,97,17,52,466
+ResNet50+BCE,43,Exposed Bars,130,10,20,472
+ResNet50+BCE,43,Corrosion,114,35,36,447
+ResNet50+BCE,43,Background,128,32,22,450
+ResNet50+BCE,44,Crack,110,47,40,435
+ResNet50+BCE,44,Spallation,126,45,24,437
+ResNet50+BCE,44,Efflorescence,110,32,39,451
+ResNet50+BCE,44,Exposed Bars,138,23,12,459
+ResNet50+BCE,44,Corrosion,113,33,37,449
+ResNet50+BCE,44,Background,123,25,27,457
+ResNet50+BCE,45,Crack,115,50,35,432
+ResNet50+BCE,45,Spallation,116,33,34,449
+ResNet50+BCE,45,Efflorescence,104,13,45,470
+ResNet50+BCE,45,Exposed Bars,115,17,35,465
+ResNet50+BCE,45,Corrosion,104,38,46,444
+ResNet50+BCE,45,Background,132,32,18,450
+ResNet50+BCE,46,Crack,122,52,28,430
+ResNet50+BCE,46,Spallation,126,41,24,441
+ResNet50+BCE,46,Efflorescence,96,11,53,472
+ResNet50+BCE,46,Exposed Bars,128,14,22,468
+ResNet50+BCE,46,Corrosion,119,31,31,451
+ResNet50+BCE,46,Background,128,33,22,449
+ResNet50+BCE,47,Crack,120,31,30,451
+ResNet50+BCE,47,Spallation,128,51,22,431
+ResNet50+BCE,47,Efflorescence,87,10,62,473
+ResNet50+BCE,47,Exposed Bars,128,19,22,463
+ResNet50+BCE,47,Corrosion,124,37,26,445
+ResNet50+BCE,47,Background,127,22,23,460
+ResNet50+ASL (mean),43,Crack,139,194,11,288
+ResNet50+ASL (mean),43,Spallation,139,144,11,338
+ResNet50+ASL (mean),43,Efflorescence,137,93,12,390
+ResNet50+ASL (mean),43,Exposed Bars,144,63,6,419
+ResNet50+ASL (mean),43,Corrosion,134,111,16,371
+ResNet50+ASL (mean),43,Background,141,121,9,361
+ResNet50+ASL (mean),44,Crack,138,178,12,304
+ResNet50+ASL (mean),44,Spallation,142,166,8,316
+ResNet50+ASL (mean),44,Efflorescence,133,96,16,387
+ResNet50+ASL (mean),44,Exposed Bars,143,60,7,422
+ResNet50+ASL (mean),44,Corrosion,136,116,14,366
+ResNet50+ASL (mean),44,Background,139,136,11,346
+ResNet50+ASL (mean),45,Crack,140,166,10,316
+ResNet50+ASL (mean),45,Spallation,140,139,10,343
+ResNet50+ASL (mean),45,Efflorescence,134,97,15,386
+ResNet50+ASL (mean),45,Exposed Bars,142,53,8,429
+ResNet50+ASL (mean),45,Corrosion,136,123,14,359
+ResNet50+ASL (mean),45,Background,138,145,12,337
+ResNet50+ASL (mean),46,Crack,136,156,14,326
+ResNet50+ASL (mean),46,Spallation,138,137,12,345
+ResNet50+ASL (mean),46,Efflorescence,134,80,15,403
+ResNet50+ASL (mean),46,Exposed Bars,140,38,10,444
+ResNet50+ASL (mean),46,Corrosion,136,136,14,346
+ResNet50+ASL (mean),46,Background,137,135,13,347
+ResNet50+ASL (mean),47,Crack,140,196,10,286
+ResNet50+ASL (mean),47,Spallation,140,142,10,340
+ResNet50+ASL (mean),47,Efflorescence,131,73,18,410
+ResNet50+ASL (mean),47,Exposed Bars,146,59,4,423
+ResNet50+ASL (mean),47,Corrosion,137,103,13,379
+ResNet50+ASL (mean),47,Background,142,147,8,335

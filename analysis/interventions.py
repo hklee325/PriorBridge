@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 import torch
 import torch.nn.functional as F
+from scipy.stats import t
 from torch.utils.data import DataLoader
 
 from priorbridge.data import CLASS_ORDER, PatchDataset, read_prior
@@ -30,8 +31,10 @@ def sigmoid_np(logits: np.ndarray) -> np.ndarray:
 
 
 def make_fixed_derangement(n: int, seed: int) -> np.ndarray:
-    """Deterministic uniform-like derangement pi with pi[i] != i for all i."""
-    rng = np.random.default_rng(seed)
+    """Reject uniform permutations with any fixed point, keeping the first acceptance."""
+    if n < 2:
+        raise ValueError("A derangement needs at least two rows")
+    rng = np.random.Generator(np.random.PCG64(seed))
     idx = np.arange(n, dtype=np.int64)
     for _ in range(10000):
         perm = rng.permutation(n)
@@ -274,7 +277,7 @@ def evaluate_run(model, loader, reference, device):
     add("B_loo_mean", b)
     d, adjacency_d, _ = run(torch.zeros_like(orig))
     add("D_zero", d)
-    # Phase 2 independently zeroed the learned scalar gate without changing any other weight.
+    # Cross-check D by setting just the scalar gate to zero in the in-memory model.
     alpha = head.relation.alpha
     with torch.inference_mode():
         saved_alpha = alpha.detach().clone()
@@ -311,6 +314,7 @@ def evaluate_run(model, loader, reference, device):
                    for one, two in (("A_original","B_loo_mean"),("A_original","D_zero"),("B_loo_mean","D_zero"))}
     transitions["A_vs_C_mean"] = average_dicts(mismatch_transitions)
     return {"conditions": outcomes, "relation": rel, "diagnostics": diag, "transitions": transitions,
+            "permutation_metrics": {k: v["metrics"] for k, v in zip(DERANGEMENT_SEEDS, mismatch)},
             "max_abs_logit_difference_vs_reference": diff_reference,
             "max_abs_logit_difference_vs_direct": diff_direct}
 
@@ -325,6 +329,7 @@ def across_seeds(records):
             v = [r["conditions"][cond]["metrics"][metric] for r in records]
             summary[cond][metric] = {"mean": float(np.mean(v)),
                                      "sample_sd": float(np.std(v, ddof=1)) if len(v)>1 else None}
+    critical = float(t.ppf(.975, 4)) if len(records) == 5 else None
     for i, first in enumerate(names):
         for second in names[i+1:]:
             row = {}
@@ -332,9 +337,15 @@ def across_seeds(records):
                 diff = np.array([r["conditions"][first]["metrics"][metric] -
                                  r["conditions"][second]["metrics"][metric] for r in records])
                 advantage = -diff if metric in ("hamming_loss","nll","brier","pos_ece") else diff
-                row[metric] = {"mean_difference": float(diff.mean()),
+                sd = float(np.std(diff, ddof=1)) if len(diff) > 1 else None
+                delta = float(diff.mean())
+                half = critical * sd / np.sqrt(5) if critical is not None else None
+                row[metric] = {"mean_difference": delta, "paired_sample_sd": sd,
+                               "seed_differences": diff.tolist(),
                                "favorable_seeds": int(np.sum(advantage > ZERO_TOL)),
-                               "paired_sample_sd": float(np.std(diff,ddof=1)) if len(diff)>1 else None}
+                               "ties": int(np.sum(np.abs(advantage) <= ZERO_TOL)),
+                               "unfavorable_seeds": int(np.sum(advantage < -ZERO_TOL)),
+                               "ci95": [delta - half, delta + half] if half is not None else None}
             contrasts[first+"_minus_"+second] = row
     # Average within-model-seed summaries; the derangements have already been averaged within seed.
     edges = []
@@ -397,10 +408,12 @@ def main():
         with verified_predictions(reference, reference_digest) as predictions:
             results[seed] = evaluate_run(model.to(device).eval(), loader, predictions, device)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps({"partition": "validation", "seeds": sorted(results),
-                                    "derangements": DERANGEMENT_SEEDS, "by_seed": results,
-                                    "summary": across_seeds(list(results.values()))},
-                                   indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    out = json.dumps({"partition": "validation", "seeds": sorted(results),
+                      "derangements": DERANGEMENT_SEEDS, "by_seed": results,
+                      "summary": across_seeds([results[k] for k in sorted(results)])},
+                     indent=2, allow_nan=False)
+    with args.out.open("x", encoding="utf-8") as stream:
+        stream.write(out + "\n")
 
 
 if __name__ == "__main__":

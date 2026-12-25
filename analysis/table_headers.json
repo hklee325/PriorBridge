@@ -1,0 +1,314 @@
+{
+  "1": [
+    "Relation design",
+    "Unnormalized relation $U$",
+    "Relation source",
+    "Relation parameters",
+    "Total parameters"
+  ],
+  "2": [
+    "Model",
+    "Subset Acc. (%) $\\uparrow$",
+    "mAP (%) $\\uparrow$",
+    "Micro-F1 (%) $\\uparrow$",
+    "Macro-F1 (%) $\\uparrow$",
+    "Hamming Loss (%) $\\downarrow$",
+    "NLL $\\downarrow$",
+    "Brier $\\downarrow$"
+  ],
+  "3": [
+    "Relation design",
+    "Subset Acc. (%) $\\uparrow$",
+    "mAP (%) $\\uparrow$",
+    "Micro-F1 (%) $\\uparrow$",
+    "Macro-F1 (%) $\\uparrow$",
+    "Hamming Loss (%) $\\downarrow$",
+    "NLL $\\downarrow$",
+    "Brier $\\downarrow$"
+  ],
+  "4": [
+    "Contrast",
+    "Split",
+    "Mean (pp)",
+    "SD (pp)",
+    "95% CI (pp)",
+    "W/T/L"
+  ],
+  "5": [
+    "Split",
+    "Condition",
+    "Subset (%)",
+    "mAP (%)",
+    "Micro-F1 (%)",
+    "Macro-F1 (%)",
+    "Hamming (%)",
+    "NLL",
+    "Brier"
+  ],
+  "S1.1": [
+    "Split",
+    "Unique patches",
+    "Zero-label (`000000`)",
+    "Single-label",
+    "Multi-label ($\\ge 2$)",
+    "Mean cardinality",
+    "Crack",
+    "Spallation",
+    "Efflorescence",
+    "Exposed Bars",
+    "Corrosion",
+    "Background"
+  ],
+  "S1.2": [
+    "Target $i$ / source $j$",
+    "Crack",
+    "Spallation",
+    "Efflorescence",
+    "Exposed Bars",
+    "Corrosion",
+    "Background"
+  ],
+  "S1.3": [
+    "Target $i$ / source $j$",
+    "Crack",
+    "Spallation",
+    "Efflorescence",
+    "Exposed Bars",
+    "Corrosion",
+    "Background"
+  ],
+  "S2.1": [
+    "Split",
+    "Model",
+    "Seed",
+    "Subset (%)",
+    "mAP (%)",
+    "Micro-F1 (%)",
+    "Macro-F1 (%)",
+    "Hamming (%)",
+    "NLL",
+    "Brier"
+  ],
+  "S2.2": [
+    "Paired contrast",
+    "Split",
+    "s43",
+    "s44",
+    "s45",
+    "s46",
+    "s47",
+    "Mean $\\pm$ SD (pp)",
+    "W/T/L"
+  ],
+  "S3.1": [
+    "Contrast",
+    "Subset (pp)",
+    "mAP (pp)",
+    "Micro-F1 (pp)",
+    "Macro-F1 (pp)",
+    "Hamming (pp)",
+    "NLL",
+    "Brier"
+  ],
+  "S3.2": [
+    "Seed",
+    "Raw $a$",
+    "$\\alpha = \\tanh(a)$",
+    "Mean signed $R_{\\mathrm{off}}$",
+    "Mean $\\vert R_{\\mathrm{off}}\\vert$",
+    "Mean $\\Vert R(x)\\Vert _F$",
+    "Mean $\\Vert A(x) - A_{\\mathrm{static}}\\Vert _F$",
+    "Mean $\\Vert A(x) - \\bar{A}\\Vert _F$"
+  ],
+  "S3.2_active": [
+    "Receiver / sender",
+    "Crack",
+    "Spallation",
+    "Efflorescence",
+    "Exposed Bars",
+    "Corrosion",
+    "Background"
+  ],
+  "S3.2_adjacency": [
+    "Receiver / sender",
+    "Crack",
+    "Spallation",
+    "Efflorescence",
+    "Exposed Bars",
+    "Corrosion",
+    "Background"
+  ],
+  "S3.3": [
+    "Validation contrast",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "Mean (pp)",
+    "SD (pp)",
+    "95% CI (pp)",
+    "W/T/L"
+  ],
+  "S3.4": [
+    "Condition",
+    "Seed",
+    "Subset (%)",
+    "mAP (%)",
+    "Micro-F1 (%)",
+    "Macro-F1 (%)",
+    "Hamming (%)",
+    "NLL",
+    "Brier"
+  ],
+  "S3.5": [
+    "Permutation seed",
+    "Same source",
+    "Share",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47"
+  ],
+  "S3.5_hits": [
+    "Permutation",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "Mean difference (pp)"
+  ],
+  "S3.6": [
+    "Metric",
+    "Contrast",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "Mean",
+    "SD",
+    "95% CI",
+    "W/T/L"
+  ],
+  "S3.8": [
+    "Omitted training seed",
+    "Mean (pp)",
+    "Sample SD (pp)",
+    "95% t interval (pp)"
+  ],
+  "S4.1": [
+    "Label (positive patches)",
+    "Identity",
+    "Static-only",
+    "LSR",
+    "Dynamic-only",
+    "PriorBridge"
+  ],
+  "S4.2": [
+    "Label (positive patches)",
+    "Identity",
+    "Static-only",
+    "LSR",
+    "Dynamic-only",
+    "PriorBridge"
+  ],
+  "S5.1": [
+    "Relation design",
+    "NLL $\\downarrow$",
+    "Brier $\\downarrow$",
+    "Positive-label ECE (%) $\\downarrow$",
+    "Confidence ECE (%) $\\downarrow$"
+  ],
+  "S5.2": [
+    "Model",
+    "Seed",
+    "NLL",
+    "Brier",
+    "Positive-label ECE (%)",
+    "Confidence ECE (%)"
+  ],
+  "S6.1": [
+    "Seed",
+    "Best epoch",
+    "Raw $a$",
+    "Bounded $\\alpha$",
+    "$\\Vert S - S_0\\Vert _F$",
+    "Selected $\\max\\vert A_{ij}-(A_{\\mathrm{static}})_{ij}\\vert$",
+    "Final-epoch $\\alpha$",
+    "Gate penalty ($10^{-4}\\alpha^2$)",
+    "Val $\\Delta$ Subset Acc. vs. Static-only (pp)",
+    "Test $\\Delta$ Subset Acc. vs. Static-only (pp)"
+  ],
+  "S6.2": [
+    "Seed",
+    "Best epoch",
+    "$\\alpha = \\tanh(a)$",
+    "$\\Vert \\alpha R_{\\mathrm{static}}\\Vert _F$",
+    "$\\Vert A - A_{\\mathrm{static}}\\Vert _F$",
+    "Peak $\\max\\vert A_{ij}-(A_{\\mathrm{static}})_{ij}\\vert$",
+    "Test Subset Acc. (%)",
+    "Test NLL",
+    "Test Brier"
+  ],
+  "S7.1": [
+    "Model",
+    "Val Subset Acc. (%)",
+    "Val mAP (%)",
+    "Val NLL",
+    "Test FP (of 2,893 neg.)",
+    "Test FN (of 899 pos.)",
+    "Test FPR (%)",
+    "Test FNR (%)",
+    "Predicted cardinality"
+  ],
+  "S7.2": [
+    "Label (Positives / Negatives)",
+    "ResNet50+ASL (mean) (FP / FN)",
+    "ResNet50+ASL (sum) (FP / FN)",
+    "ResNet50+BCE (FP / FN)"
+  ],
+  "S7.3": [
+    "Model",
+    "Subset (%)",
+    "mAP (%)",
+    "Micro-F1 (%)",
+    "Macro-F1 (%)",
+    "Hamming (%)",
+    "NLL",
+    "Brier"
+  ],
+  "S7.4": [
+    "Comparator",
+    "Metric",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "Mean ± SD",
+    "W/T/L"
+  ],
+  "S8": [
+    "True cardinality",
+    "Patches",
+    "LSR Acc. (%)",
+    "PriorBridge Acc. (%)",
+    "PriorBridge-only hits",
+    "LSR-only hits",
+    "Within-stratum $\\Delta$ (pp)",
+    "Weighted contrib. (pp)"
+  ],
+  "S9": [
+    "Model",
+    "Params (M)",
+    "Counted GFLOPs (PyTorch)",
+    "Counted GMACs (`fvcore`)",
+    "$B=1$ Latency p50 [IQR] (ms)",
+    "$B=16$ Throughput (img/s)",
+    "$B=64$ Throughput (img/s)",
+    "$B=16$ Peak VRAM (MiB)"
+  ]
+}

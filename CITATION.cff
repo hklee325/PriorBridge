@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "When referring to this software, cite PriorBridge. For CODEBRIM, also cite Mundt et al. (CVPR 2019)."
-title: "PriorBridge: Prior-Anchored Residual Relation Reasoning for Multi-Label Bridge Defect Classification"
+message: "Please cite this software by version. CODEBRIM users should also cite the dataset and Mundt et al. (CVPR 2019)."
+title: "PriorBridge research implementation and reproducibility package"
 type: software
+version: "1.1.0"
+repository-code: "https://github.com/hklee325/PriorBridge"
 authors:
-  - name: "PriorBridge contributors"
-abstract: "Research code for prior-anchored, image-conditioned relation reasoning, controlled comparisons and analyses of multi-label bridge defect classification."
+  - family-names: Li
+    given-names: Haikun
+abstract: "Code and aggregate results for controlled comparisons of fixed, learned static and image-conditioned label relations for multi-label bridge defect classification."
 keywords:
   - multi-label classification
   - concrete bridge defects

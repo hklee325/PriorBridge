@@ -1,0 +1,6 @@
+design,formula,source,relation_parameters,total_parameters
+Identity,$I$,Self-loop only,0,"30,000,961"
+Static-only,$I + P_{\mathrm{off}}$,Fixed training-set prior,0,"30,000,961"
+LSR,$I + P_{\mathrm{off}} + \alpha R_{\mathrm{static}}$,Prior with a gated static correction,"37 registered, 6 masked","30,000,998"
+Dynamic-only,$I + \Delta A(x)$,Ungated image-specific correction,"163,968","30,164,929"
+PriorBridge,$I + P_{\mathrm{off}} + \alpha \Delta A(x)$,Prior with a gated image-specific correction,"163,969","30,164,930"
